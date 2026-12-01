@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de sincronización · Aula VR</title>
+  <style>
+    :root { color-scheme: light dark; --borde: #8884; }
+    body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 960px; background: Canvas; color: CanvasText; }
+    table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid var(--borde); padding: 4px; text-align: center; }
+    button { padding: 6px 10px; margin: 2px; cursor: pointer; } button:disabled { opacity: .4; cursor: default; }
+    .ok { background: #19875433; } .pend { background: #ffc10733; }
+    #hud { font-weight: 600; padding: 8px; border: 1px solid var(--borde); border-radius: 6px; }
+    #log { font-family: ui-monospace, monospace; font-size: 12px; max-height: 220px; overflow: auto; border: 1px solid var(--borde); padding: 6px; }
+    .tabla { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Prueba de sincronización (sin visor)</h1>
+  <p>Simula depósitos estables usando el <strong>mismo módulo</strong> que la escena VR. Útil en Live Server antes de probar en Meta Quest 3.</p>
+  <p id="hud" aria-live="polite">—</p>
+  <p>
+    <button id="btn-iniciar">Iniciar intento</button>
+    <button id="btn-reiniciar">Reiniciar</button>
+    <button id="btn-cancelar">Cancelar</button>
+  </p>
+  <div class="tabla"><table>
+    <thead><tr><th>Objeto</th><th>1 Esferas</th><th>2 Cubos</th><th>3 Pirámides</th><th>4 Prismas</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+  <h2>Registro</h2>
+  <div id="log" role="log"></div>
+  <script type="module">
+    import { AttemptSession, CODIGOS, conectarHud } from './js/sync/index.js';
+
+    const sesion = new AttemptSession();
+    sesion.instalarCancelacionAlSalir();
+    conectarHud(sesion, { elemento: document.getElementById('hud') });
+    const log = (t) => { const p = document.createElement('div'); p.textContent = `${new Date().toLocaleTimeString()} ${t}`; document.getElementById('log').prepend(p); };
+
+    const filas = document.getElementById('filas');
+    for (const codigo of CODIGOS) {
+      const tr = document.createElement('tr'); tr.dataset.codigo = codigo;
+      const th = document.createElement('th'); th.textContent = codigo; tr.appendChild(th);
+      for (let c = 1; c <= 4; c++) {
+        const td = document.createElement('td'); const b = document.createElement('button');
+        b.textContent = `→ ${c}`; b.dataset.codigo = codigo; b.dataset.cont = String(c);
+        b.setAttribute('aria-label', `Depositar ${codigo} en contenedor ${c}`);
+        td.appendChild(b); tr.appendChild(td);
+      }
+      filas.appendChild(tr);
+    }
+    const refrescar = () => {
+      for (const tr of filas.children) {
+        const cod = tr.dataset.codigo;
+        tr.className = sesion.estaAcertado(cod) ? 'ok' : sesion.esperaConfirmacion(cod) ? 'pend' : '';
+        for (const b of tr.querySelectorAll('button')) b.disabled = !sesion.activo || sesion.estaAcertado(cod);
+      }
+    };
+    filas.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (sesion.depositar(b.dataset.codigo, Number(b.dataset.cont))) log(`Depósito ${b.dataset.codigo} → ${b.dataset.cont} (pendiente)`);
+      refrescar();
+    });
+    for (const ev of ['iniciado', 'confirmado', 'score', 'sync', 'finalizado', 'cancelado', 'sesionPerdida', 'rechazado', 'error']) {
+      sesion.addEventListener(ev, (e) => {
+        refrescar();
+        if (ev === 'confirmado') log(`Confirmado ${e.detail.codigo}: ${e.detail.correcto ? 'ACIERTO' : 'ERROR'} (evento ${e.detail.evento.id_evento})`);
+        if (ev === 'iniciado') log(`Intento #${e.detail.idIntento} creado`);
+        if (ev === 'finalizado') log('Intento FINALIZADO (20/20)');
+        if (ev === 'cancelado') log('Intento CANCELADO');
+        if (ev === 'sesionPerdida' || ev === 'rechazado' || ev === 'error') log(`Aviso: ${(e.detail.error ?? e.detail).message}`);
+      });
+    }
+    document.getElementById('btn-iniciar').addEventListener('click', () => sesion.iniciar().catch((e) => log(e.message)));
+    document.getElementById('btn-reiniciar').addEventListener('click', () => sesion.reiniciar().catch((e) => log(e.message)));
+    document.getElementById('btn-cancelar').addEventListener('click', () => sesion.cancelar());
+    refrescar();
+  </script>
+</body>
+</html>
