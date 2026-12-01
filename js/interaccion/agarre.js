@@ -54,7 +54,7 @@ export class Agarre {
     if (historial.length >= 2) {
       const i = historial[0], f = historial[historial.length - 1];
       const dt = Math.max(0.016, (f.t - i.t) / 1000);
-      const v = f.p.clone().sub(i.p).divideScalar(dt).clampLength(0, 3);
+      const v = f.p.clone().sub(i.p).divideScalar(dt).clampLength(0, 1.5); // evita lanzamientos accidentales al soltar
       b.velocity.set(v.x, v.y, v.z);
     }
     b.wakeUp();

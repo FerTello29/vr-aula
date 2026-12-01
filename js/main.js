@@ -137,7 +137,7 @@ panel.actualizar(sesion.score());
 // Gancho de prueba automatizada (solo con ?debug=1): coloca una pieza sobre un recipiente.
 if (new URLSearchParams(location.search).has('debug')) {
   window.__aula = {
-    sesion, piezas, recipientes, iniciar, reiniciar,
+    sesion, piezas, recipientes, iniciar, reiniciar, renderer, agarre, xr, botones,
     soltarEn(codigo, idContenedor) {
       const p = piezas.porCodigo(codigo), r = recipientes.porId(idContenedor);
       const n = Number(codigo.slice(-1)), dx = ((n % 3) - 1) * 0.06, dz = (n > 3 ? 1 : -1) * 0.05;
