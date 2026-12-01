@@ -3,12 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aula VR · Práctica 3.3</title>
-  <style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.5;background:Canvas;color:CanvasText}</style>
+  <meta name="description" content="Aula virtual de clasificación de figuras en WebXR (Meta Quest 3)">
+  <title>Aula VR · Clasificación</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/aula.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.min.js", "cannon-es": "./vendor/cannon-es/cannon-es.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <h1>Aula VR · Práctica 3.3</h1>
-  <p>Aquí va la escena SketchUp/Three.js/WebXR de la práctica 3.2 (copiar sus archivos a este repositorio y reemplazar esta página por su <code>index.html</code>).</p>
-  <p>Mientras tanto: <a href="prueba-sync.html">prueba de sincronización sin visor</a>.</p>
+  <div id="escena" aria-label="Escena 3D del aula"></div>
+  <section class="barra" aria-label="Controles">
+    <h1>Aula VR · Clasificación</h1>
+    <p id="hud" aria-live="polite">—</p>
+    <div class="acciones">
+      <button id="btn-iniciar" type="button">Iniciar intento</button>
+      <button id="btn-reiniciar" type="button">Reiniciar</button>
+    </div>
+    <details>
+      <summary>Instrucciones</summary>
+      <ul>
+        <li><strong>Quest 3:</strong> pulse «ENTER VR». Pellizque (índice + pulgar) o use el gatillo para tomar una figura y suéltela dentro de su recipiente. Toque los botones de la mesa con el índice.</li>
+        <li><strong>Sin visor:</strong> arrastre las figuras con el ratón o el dedo; la rueda sube o baja la figura.</li>
+        <li>1 Esferas · 2 Cubos · 3 Pirámides · 4 Prismas hexagonales. El servidor decide si el depósito es correcto.</li>
+      </ul>
+    </details>
+  </section>
 </body>
 </html>

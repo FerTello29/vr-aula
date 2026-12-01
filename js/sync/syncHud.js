@@ -2,7 +2,7 @@
 import { ESTADO_SYNC } from './attemptSession.js';
 
 const TEXTOS = {
-  [ESTADO_SYNC.SIN_SESION]: 'Creando intento…',
+  [ESTADO_SYNC.SIN_SESION]: 'Sin intento: pulse Iniciar',
   [ESTADO_SYNC.SINCRONIZADO]: 'Sincronizado',
   [ESTADO_SYNC.PENDIENTE]: 'Pendiente de confirmar',
   [ESTADO_SYNC.REINTENTANDO]: 'Sin conexión: reintentando (no confirmado)',
