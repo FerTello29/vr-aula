@@ -2,7 +2,7 @@
 const params = new URLSearchParams(location.search);
 
 export const SYNC_CONFIG = Object.freeze({
-  API_BASE: params.get('api') ?? 'https://PROYECTO.vercel.app/api',
+  API_BASE: params.get('api') ?? 'https://vr-proxy-kappa.vercel.app/api',
   TOTAL_OBJETOS: 20,
   REINTENTO_BASE_MS: 1000,
   REINTENTO_MAX_MS: 30000,
