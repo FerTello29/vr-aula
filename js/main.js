@@ -24,10 +24,10 @@ renderer.xr.setReferenceSpaceType('local-floor');
 document.getElementById('escena').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xdfe9f3);
+scene.background = new THREE.Color(0xe9eef2);
 const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, 0.02, 50);
-camera.position.set(0, 1.55, 0.6);
-camera.lookAt(0, 0.95, -0.75);
+camera.position.set(0, 1.6, 0.75);
+camera.lookAt(0, 1.0, -1.0);
 const rig = new THREE.Group(); // el usuario aparece frente a la mesa
 rig.add(camera);
 scene.add(rig);
@@ -37,7 +37,7 @@ const fisica = new Fisica();
 const alturaMesa = crearMesas(scene, fisica);
 const piezas = new Piezas(scene, fisica, alturaMesa);
 const recipientes = new Recipientes(scene, fisica, alturaMesa);
-const panel = new PanelScore(scene, new THREE.Vector3(0, 1.45, ESCENA.mesa.z - 0.8));
+const panel = new PanelScore(scene, new THREE.Vector3(-0.15, 1.5, -1.94)); // proyectado sobre el pizarrón del aula Y8
 const botones = new Botones(scene);
 crearAula(scene).then((usaModelo) => { if (usaModelo) document.body.dataset.modelo = 'sketchup'; });
 

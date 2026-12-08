@@ -15,8 +15,11 @@ export class PanelScore {
   constructor(scene, posicion) {
     this.c = document.createElement('canvas'); this.c.width = 1024; this.c.height = 512;
     this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace;
-    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), new THREE.MeshBasicMaterial({ map: this.tex }));
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: this.tex }));
     this.mesh.position.copy(posicion);
+    // Halo azulado de la proyección sobre el pizarrón (como el proyector real del aula)
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 0.84), new THREE.MeshBasicMaterial({ color: 0x9aa8ff, transparent: true, opacity: 0.35 }));
+    halo.position.z = -0.004; this.mesh.add(halo);
     scene.add(this.mesh);
     this.mensaje = '';
     this.score = null;
